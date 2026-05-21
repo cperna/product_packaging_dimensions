@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción para Generar el Reporte PDF en el menú "Imprimir" -->
+    <record id="action_report_product_packaging" model="ir.actions.report">
+        <field name="name">Reporte de Empaques</field>
+        <field name="model">product.template</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">product_packaging_dimensions.report_product_packaging</field>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_type">report</field>
+    </record>
+    
+    <!-- Plantilla QWeb del Reporte PDF -->
+    <template id="report_product_packaging">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <!-- Cabecera de Reporte -->
+                    <div class="border-bottom pb-2 mb-4">
+                        <h2 class="text-primary font-weight-bold">Especificaciones de Empaque y Despacho</h2>
+                        <span class="text-muted small">
+                            Generado el: <t t-esc="context_today().strftime('%d/%m/%Y')"/>
+                        </span>
+                    </div>
+
+                    <!-- Tabla de Datos -->
+                    <table class="table table-sm table-striped border" style="font-size: 0.85rem;">
+                        <thead>
+                            <tr class="table-dark text-uppercase small" style="font-size: 0.75rem; letter-spacing: 0.05em;">
+                                <th class="align-middle">Producto</th>
+                                <th class="text-end align-middle">Largo (cm)</th>
+                                <th class="text-end align-middle">Ancho (cm)</th>
+                                <th class="text-end align-middle">Alto (cm)</th>
+                                <th class="text-end align-middle">Volumen (cm³)</th>
+                                <th class="text-end align-middle">Peso Neto (kg)</th>
+                                <th class="text-end align-middle">Peso Bruto (kg)</th>
+                                <th class="text-end align-middle">Diferencia (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="product">
+                                <tr>
+                                    <td class="align-middle font-weight-bold">
+                                        <t t-esc="product.name"/>
+                                    </td>
+                                    <td class="text-end align-middle">
+                                        <t t-esc="'%.2f' % product.packaging_length"/>
+                                    </td>
+                                    <td class="text-end align-middle">
+                                        <t t-esc="'%.2f' % product.packaging_width"/>
+                                    </td>
+                                    <td class="text-end align-middle">
+                                        <t t-esc="'%.2f' % product.packaging_height"/>
+                                    </td>
+                                    <td class="text-end align-middle font-weight-bold text-info">
+                                        <t t-esc="'%.2f' % product.packaging_volume"/>
+                                    </td>
+                                    <td class="text-end align-middle">
+                                        <t t-esc="'%.3f' % product.weight"/>
+                                    </td>
+                                    <td class="text-end align-middle">
+                                        <t t-esc="'%.3f' % product.packaging_weight"/>
+                                    </td>
+                                    <td class="text-end align-middle text-muted">
+                                        <t t-esc="'%.3f' % product.weight_difference"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <!-- Pie de Tabla o Resumen de Notas -->
+                    <div class="mt-4 p-3 bg-light rounded border">
+                        <h6 class="font-weight-bold text-secondary mb-2" style="font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;">
+                            Notas Informativas del Almacén
+                        </h6>
+                        <ul class="list-unstyled mb-0 small text-muted">
+                            <li>• El volumen de empaque es calculado en base a las caras exteriores del embalaje.</li>
+                            <li>• La diferencia de peso refleja la tara (peso de los materiales de protección e inserciones).</li>
+                            <li>• Los campos en blanco u omitidos indican que los productos no requieren embalaje secundario o los datos no han sido completados en el sistema.</li>
+                        </ul>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Formulario de Variante (Product Variant Form) -->
+    <record id="view_product_form_inherit_packaging" model="ir.ui.view">
+        <field name="name">product.product.form.packaging</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Insertamos la sección de dimensiones dentro de la pestaña de inventario -->
+            <xpath expr="//page[@name='inventory']" position="inside">
+                <group string="Dimensiones de Empaque" name="packaging_dimensions">
+                    <group name="packaging_inputs">
+                        <field name="packaging_length" widget="float"/>
+                        <field name="packaging_width" widget="float"/>
+                        <field name="packaging_height" widget="float"/>
+                    </group>
+                    <group name="packaging_computes">
+                        <field name="packaging_volume"/>
+                        <field name="packaging_weight" widget="float"/>
+                        <field name="weight_difference"/>
+                        <field name="packaging_complete" widget="boolean_toggle"/>
+                    </group>
+                </group>
+                <group string="Notas de Empaque" name="packaging_notes_group">
+                    <field name="packaging_notes" nolabel="1" placeholder="Detalles o instrucciones específicas sobre el embalaje..."/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vista de Lista (List View) de Variantes -->
+    <record id="view_product_tree_inherit_packaging" model="ir.ui.view">
+        <field name="name">product.product.list.packaging</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lst_price']" position="after">
+                <field name="packaging_length" optional="hide"/>
+                <field name="packaging_width" optional="hide"/>
+                <field name="packaging_height" optional="hide"/>
+                <field name="packaging_volume" optional="hide"/>
+                <field name="packaging_weight" optional="hide"/>
+                <field name="packaging_complete" optional="show" widget="badge" 
+                       decoration-success="packaging_complete == True" 
+                       decoration-warning="packaging_complete == False"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vista de Búsqueda (Search View) de Variantes -->
+    <record id="view_product_search_inherit_packaging" model="ir.ui.view">
+        <field name="name">product.product.search.packaging</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_search_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="after">
+                <separator/>
+                <filter name="packaging_complete" string="Empaque Completo" 
+                        domain="[('packaging_complete', '=', True)]"/>
+                <filter name="packaging_incomplete" string="Empaque Incompleto" 
+                        domain="[('packaging_complete', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

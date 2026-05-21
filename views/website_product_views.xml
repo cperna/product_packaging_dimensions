@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extensión de la página de detalle del producto en el eCommerce -->
+    <template id="product_packaging_dimensions_website" inherit_id="website_sale.product">
+        <xpath expr="//div[@id='product_details']" position="inside">
+            <t t-if="product.packaging_complete">
+                <!-- Sección con diseño limpio y prémium -->
+                <div class="product_packaging_specs mt-4 border-top pt-3">
+                    <h6 class="text-uppercase text-secondary mb-3" style="font-size: 0.8rem; letter-spacing: 0.05em; font-weight: 700;">
+                        <i class="fa fa-truck me-1"></i> Especificaciones de Envío
+                    </h6>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="p-2 border rounded bg-light">
+                                <small class="text-muted d-block mb-1">Dimensiones de Empaque</small>
+                                <span class="d-block font-weight-bold" style="font-size: 0.95rem;">
+                                    <t t-esc="product.packaging_length"/> × 
+                                    <t t-esc="product.packaging_width"/> × 
+                                    <t t-esc="product.packaging_height"/> <span class="small text-muted">cm</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 border rounded bg-light">
+                                <small class="text-muted d-block mb-1">Peso Bruto</small>
+                                <span class="d-block font-weight-bold" style="font-size: 0.95rem;">
+                                    <t t-esc="product.packaging_weight"/> <span class="small text-muted">kg</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>
